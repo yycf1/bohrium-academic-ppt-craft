@@ -1,0 +1,88 @@
+{
+  "schema": "academic-ppt-craft/plan/v1",
+  "case_id": "localtest-adapt",
+  "meta": {
+    "route": "adapt",
+    "title": "FusionQA: results summary (revised)",
+    "slide_limit": 5,
+    "audience": "group meeting",
+    "duration_min": 10,
+    "language": "en",
+    "paper": {"title": "FusionQA: Retrieval-Augmented Answering with Calibrated Fusion"}
+  },
+  "narrative": {
+    "research_question": "Can retriever confidence calibration improve passage fusion without extra inference cost?",
+    "contributions": [
+      "temperature-scaled retriever scoring with calibration loss",
+      "calibrated weighted fusion of top-10 passages",
+      "consistent exact-match gains on three benchmarks"
+    ],
+    "limitations": [
+      "1.2 ms added latency per query on V100",
+      "English-only; multilingual untested",
+      "long-form generative QA out of scope"
+    ]
+  },
+  "slides": [
+    {
+      "no": 1,
+      "target_slide": 1,
+      "role": "result",
+      "title": "FusionQA: results summary",
+      "action": "replace_figure",
+      "bullets": [
+        {"text": "Exact match 62.4 -> 71.8 on NaturalQA (+9.4)",
+         "evidence": {"kind": "table", "loc": "Table 1, p.4", "page": 4,
+                      "quote": "FusionQA gains +9.4 points on"}},
+        {"text": "TriviaQA 55.1 -> 63.9; SQuAD-opendra 48.7 -> 56.2",
+         "evidence": {"kind": "table", "loc": "Table 1, p.4", "page": 4,
+                      "quote": "TriviaQA"}},
+        {"text": "Calibration cuts fusion error by 23.5% relative",
+         "evidence": {"kind": "text", "loc": "p.1 abstract", "page": 1,
+                      "quote": "reduces fusion error by 23.5%"}}
+      ],
+      "figures": [
+        {"source": "Figure 2",
+         "action": "crop_from_pdf",
+         "pdf_page": 4,
+         "caption": "Figure 2: Exact match vs. number of fused passages (blue: calibrated, red: uncalibrated)."}
+      ],
+      "notes": "Replaces draft numbers ('62 to about 72', 'improved slightly') with paper-verbatim values; figure replaces the 'figure to add later' placeholder bullet."
+    },
+    {
+      "no": 2,
+      "target_slide": 2,
+      "role": "method",
+      "title": "Method sketch",
+      "bullets": [
+        {"text": "Temperature-scaled retriever scores each passage",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "scores each passage with a temperature-scaled retriever"}},
+        {"text": "Fuses top-10 passages weighted by calibrated probability",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "fuses top-10 passages weighted by calibrated probability"}},
+        {"text": "Calibration loss on 8,000 held-out examples",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "held-out split of"}}
+      ],
+      "figures": [],
+      "notes": "Clarifies 'some calibration thing' from the draft; no inference-cost change to emphasize."
+    },
+    {
+      "no": 3,
+      "target_slide": 3,
+      "role": "limitation",
+      "title": "Limitations",
+      "bullets": [
+        {"text": "1.2 ms added latency per query on V100",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Calibration adds 1.2 ms latency per query"}},
+        {"text": "English-only benchmarks; multilingual transfer untested",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "all benchmarks are English"}}
+      ],
+      "figures": [],
+      "notes": "Fills the 'latency unknown' draft gap with the measured number."
+    }
+  ]
+}
