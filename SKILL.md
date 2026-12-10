@@ -1,6 +1,6 @@
 ---
 name: academic-ppt-craft
-description: Turn a research paper or scientific material into an evidence-traceable, template-compliant, editable academic slide deck (group meeting / proposal / defense / review style), or edit/re-compress/re-target an existing deck. Covers page-level claim planning, verbatim number sourcing from the paper PDF, figure cropping vs reference-only decisions, master-preserving build/adapt of .pptx, PDF/PNG render checks, and versioned iteration with page-level diffs. Use when the task asks to make slides/a presentation/PPT/演示稿/汇报幻灯片 from a paper or to edit one under template constraints.
+description: Turn a research paper or scientific material into an evidence-traceable, template-compliant, editable academic slide deck (group meeting / proposal / defense style), or edit an existing deck. Covers claim planning, verbatim number sourcing from the paper PDF, figure cropping vs reference-only, master-preserving build/adapt of .pptx, PDF/PNG render checks, versioned iteration with page diffs. Use when asked to make slides/PPT/演示稿/汇报幻灯片 from a paper or edit one under template constraints.
 ---
 
 # academic-ppt-craft — academic slides with evidence mapping
