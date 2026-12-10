@@ -1,0 +1,77 @@
+{
+  "schema": "academic-ppt-craft/plan/v1",
+  "case_id": "localtest-missing",
+  "meta": {
+    "route": "build",
+    "title": "FusionQA panel summary",
+    "slide_limit": 4,
+    "audience": "panel",
+    "duration_min": 8,
+    "language": "en",
+    "paper": {"title": "FusionQA: Retrieval-Augmented Answering with Calibrated Fusion"}
+  },
+  "narrative": {
+    "research_question": "Can calibration improve fusion without extra inference cost?",
+    "contributions": [
+      "temperature-scaled retriever scoring with calibration loss",
+      "calibrated weighted fusion of top-10 passages",
+      "consistent gains on three benchmarks"
+    ],
+    "limitations": ["1.2 ms latency", "English-only", "no long-form QA"]
+  },
+  "slides": [
+    {
+      "no": 1,
+      "role": "title",
+      "title": "FusionQA: Calibrated Fusion for Retrieval-Augmented QA",
+      "bullets": [],
+      "figures": [],
+      "notes": "Panel opener: one sentence on why fusion quality matters."
+    },
+    {
+      "no": 2,
+      "role": "method",
+      "title": "Calibrate retriever scores, then fuse top-10",
+      "bullets": [
+        {"text": "Temperature-scaled retriever scores each passage",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "scores each passage with a temperature-scaled retriever"}},
+        {"text": "Calibration loss on 8,000 held-out examples",
+         "evidence": {"kind": "text", "loc": "p.3 §2", "page": 3,
+                      "quote": "held-out split of"}}
+      ],
+      "figures": [],
+      "notes": "No template provided; deck built on plain 16:9 — recorded as deviation."
+    },
+    {
+      "no": 3,
+      "role": "result",
+      "title": "Exact match rises across three benchmarks",
+      "bullets": [
+        {"text": "NaturalQA 62.4 -> 71.8 (+9.4)",
+         "evidence": {"kind": "table", "loc": "Table 1, p.4", "page": 4,
+                      "quote": "FusionQA gains +9.4 points on"}},
+        {"text": "TriviaQA 55.1 -> 63.9; SQuAD-opendra 48.7 -> 56.2",
+         "evidence": {"kind": "table", "loc": "Table 1, p.4", "page": 4,
+                      "quote": "TriviaQA"}},
+        {"text": "Figure 2 (paper): gains grow with fused passages — referenced, not reproduced",
+         "evidence": {"kind": "figure", "loc": "Fig. 2, p.4", "page": 4,
+                      "quote": "Figure 2: Exact match vs. number of fused passages"}}
+      ],
+      "figures": [],
+      "notes": "Figure 2 referenced only (reference_only) per plan; no invented graphic."
+    },
+    {
+      "no": 4,
+      "role": "conclusion",
+      "title": "Cheap calibration, consistent transfer",
+      "bullets": [
+        {"text": "Limitations: 1.2 ms latency, English-only, no long-form QA",
+         "evidence": {"kind": "text", "loc": "p.5 §4", "page": 5,
+                      "quote": "Calibration adds 1.2 ms latency per query"}}
+      ],
+      "figures": [],
+      "notes": "Close with cost argument; multilingual eval as next step."
+    }
+  ]
+}
